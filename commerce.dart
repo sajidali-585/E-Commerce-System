@@ -231,12 +231,138 @@ class ShoppingSystem {
           }
         }
 
+        product.productPrice = newPrice;
+
+        int newQuantity;
+
+        while (true) {
+          newQuantity = readInt("Enter the New Quantity For the Product: ");
+
+          if (newQuantity > 0) {
+            break;
+          } else {
+            print("Quantity Must Be Greater Than 0!");
+          }
+        }
+
+        product.stockQuantity = newQuantity;
+
         viewProduct(product);
+        return;
       }
     }
 
     if (!found) {
       print("The Product is Not Found With This ID!");
+    }
+  }
+}
+
+// ========================= CART ITEM CLASS ====================================
+class CartItem {
+  Product product;
+  int quantity;
+
+  CartItem(this.product, this.quantity);
+}
+
+// ========================= SHOPPING CART CLASS ====================================
+class ShoppingCart {
+  List<CartItem> cartItems = [];
+
+  ShoppingSystem shoppingSystem;
+
+  ShoppingCart(this.shoppingSystem);
+
+  void addToCart() {
+    int requestedQuantity;
+
+    // ================= GET PRODUCT =================
+
+    int enteredId = shoppingSystem.readInt(
+      "Enter The Product ID To Add To Cart: ",
+    );
+
+    Product? selectedProduct;
+
+    for (var product in shoppingSystem.products) {
+      if (product.productId == enteredId) {
+        selectedProduct = product;
+        break;
+      }
+    }
+
+    // ================= PRODUCT NOT FOUND =================
+
+    if (selectedProduct == null) {
+      print("No Product With ID: $enteredId Found!");
+      return;
+    }
+
+    // ================= STOCK CHECK =================
+
+    // Stock remains unchanged when adding to cart.
+    // Stock will only decrease during checkout.
+
+    if (selectedProduct.stockQuantity <= 0) {
+      print("The Store is Out of Stock!");
+      return;
+    }
+
+    // ================= GET QUANTITY =================
+
+    while (true) {
+      requestedQuantity = shoppingSystem.readInt(
+        "Enter The Purchasing Product Quantity: ",
+      );
+
+      // Requested quantity must:
+      // 1. Be greater than 0
+      // 2. Not exceed available stock
+
+      if (requestedQuantity > 0 &&
+          requestedQuantity <= selectedProduct.stockQuantity) {
+        break;
+      } else {
+        print(
+          "Quantity must be greater than 0 and cannot exceed available stock.",
+        );
+      }
+    }
+
+    // ================= CHECK EXISTING CART ITEM =================
+
+    CartItem? existingItem;
+
+    for (var item in cartItems) {
+      if (item.product.productId == selectedProduct.productId) {
+        existingItem = item;
+        break;
+      }
+    }
+
+    // ================= EXISTING ITEM =================
+
+    if (existingItem != null) {
+      int totalQuantity = existingItem.quantity + requestedQuantity;
+
+      // Combined cart quantity cannot exceed store stock.
+      if (totalQuantity <= selectedProduct.stockQuantity) {
+        existingItem.quantity = totalQuantity;
+
+        print("Product Quantity Updated In Cart Successfully!");
+      } else {
+        print("Cannot add product. Total quantity exceeds available stock!");
+        return;
+      }
+    }
+    // ================= NEW CART ITEM =================
+    else {
+      CartItem newItem = CartItem(selectedProduct, requestedQuantity);
+
+      cartItems.add(newItem);
+
+      print("Product Added To Cart Successfully!");
     }
   }
 }
