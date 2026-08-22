@@ -201,7 +201,44 @@ class ShoppingSystem {
     viewProducts();
   }
 
-  // ================ FILTER PRODUCT ==============================
+  // ================ UPDATE PRODUCT ==============================
+  void updateProduct() {
+    int updateId = readInt("Enter the Product ID To Update: ");
+
+    bool found = false;
+
+    for (var product in products) {
+      if (product.productId == updateId) {
+        found = true;
+
+        String newName = readString("Enter the New Product Name: ");
+
+        product.productName = newName;
+
+        String newCategory = readString("Enter the New Product Category: ");
+
+        product.productCategory = newCategory;
+
+        double newPrice;
+
+        while (true) {
+          newPrice = readDouble("Enter The New Price For The Product: ");
+
+          if (newPrice > 0) {
+            break;
+          } else {
+            print("Price Must Be Greater Than 0!");
+          }
+        }
+
+        viewProduct(product);
+      }
+    }
+
+    if (!found) {
+      print("The Product is Not Found With This ID!");
+    }
+  }
 }
 
 void main() {
