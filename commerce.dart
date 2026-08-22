@@ -1,0 +1,209 @@
+import 'dart:io';
+
+class Product {
+  int productId;
+  String productName;
+  String productCategory;
+  double productPrice;
+  int stockQuantity;
+
+  Product(
+    this.productId,
+    this.productName,
+    this.productCategory,
+    this.productPrice,
+    this.stockQuantity,
+  );
+}
+
+// ========================= SHOPPING CLASS ====================================
+class ShoppingSystem {
+  List<Product> products = [];
+
+  ShoppingSystem() {
+    products.add(Product(1, "Laptop", "Electronics", 120000.0, 1));
+
+    products.add(Product(2, "Mouse", "Electronics", 4000.0, 5));
+
+    products.add(Product(3, 'Keyboard', "Electronics", 5000.0, 2));
+  }
+
+  // ================ VALIDATION =================================
+
+  int readInt(String message) {
+    while (true) {
+      stdout.write(message);
+
+      String input = stdin.readLineSync()!;
+
+      int? value = int.tryParse(input);
+
+      if (value != null) {
+        return value;
+      }
+      print("Please Enter a Valid Number!");
+    }
+  }
+
+  double readDouble(String message) {
+    while (true) {
+      stdout.write(message);
+
+      String input = stdin.readLineSync()!;
+
+      double? value = double.tryParse(input);
+
+      if (value != null) {
+        return value;
+      }
+
+      print("Please Enter a Valid Float Number!");
+    }
+  }
+
+  String readString(String message) {
+    while (true) {
+      stdout.write(message);
+
+      String input = stdin.readLineSync()!.trim();
+
+      if (input.isNotEmpty) {
+        return input;
+      }
+
+      print("Please Enter a Valid String!");
+    }
+  }
+  // ================ VALIDATION =================================
+
+  // ================ ADD PRODUCT =================================
+  void addProduct() {
+    int productId;
+    while (true) {
+      productId = readInt("Enter the Product Id: ");
+      bool exists = false;
+
+      for (var product in products) {
+        if (product.productId == productId) {
+          exists = true;
+          break;
+        }
+      }
+
+      if (exists) {
+        print("Id Already Exists. Enter Another Id!");
+      } else {
+        break;
+      }
+    }
+
+    String productName = readString("Enter the Product Name: ");
+
+    String productCategory = readString("Enter Product Category: ");
+
+    double productPrice;
+    while (true) {
+      productPrice = readDouble("Enter the Product Price: ");
+
+      if (productPrice > 0) {
+        break;
+      } else {
+        print("Price Must Be Greater Than 0!");
+      }
+    }
+
+    int stockQuantity;
+    while (true) {
+      stockQuantity = readInt("Enter the Product Stored Stock Quantity: ");
+
+      if (stockQuantity > 0) {
+        break;
+      } else {
+        print("Quantity Must Be Greater Than 0!");
+      }
+    }
+
+    var newProduct = Product(
+      productId,
+      productName,
+      productCategory,
+      productPrice,
+      stockQuantity,
+    );
+
+    products.add(newProduct);
+    print("Product Details Added Successfully!");
+  }
+
+  // ================ VIEW SINGLE PRODUCT =================================
+  void viewProduct(Product product) {
+    print("Product ID is: ${product.productId}");
+    print("Product Name is: ${product.productName}");
+    print("Product Category is: ${product.productCategory}");
+    print("Product Price is: ${product.productPrice.toStringAsFixed(2)}");
+    print("Stock Quantity is: ${product.stockQuantity}");
+    print("--------------------------------------------\n");
+  }
+
+  // ================ VIEW MULTIPLE PRODUCT =================================
+  void viewProducts() {
+    if (products.isEmpty) {
+      print("No Products Available!");
+      return;
+    }
+
+    print("\n===== Display of Products =====");
+    for (var product in products) {
+      viewProduct(product);
+    }
+  }
+
+  // ================ VIEW MULTIPLE PRODUCT =================================
+  void searchProduct() {
+    String searchName = readString("Enter The Name To Search: ");
+    bool found = false;
+
+    for (var product in products) {
+      if (product.productName.toLowerCase() == searchName.toLowerCase()) {
+        found = true;
+        viewProduct(product);
+      }
+    }
+
+    if (!found) {
+      print("The Product With Name: $searchName Doesn't Exist!");
+    }
+  }
+
+  // ================ FILTER PRODUCT BY CATEGOY ==============================
+  void filterProductByCategory() {
+    String filterCategory = readString("Enter The Product Categoy To Search: ");
+    bool found = false;
+
+    for (int i = 0; i < products.length; i++) {
+      if (products[i].productCategory.toLowerCase() ==
+          filterCategory.toLowerCase()) {
+        found = true;
+        viewProduct(products[i]);
+      }
+    }
+
+    if (!found) {
+      print("The Product With Category: $filterCategory Doesn't Exist!");
+    }
+  }
+
+  // ================ SORT PRODUCT ==============================
+  void sortProductByPrice() {
+    products.sort((a, b) {
+      return a.productPrice.compareTo(b.productPrice);
+    });
+    viewProducts();
+  }
+
+  // ================ FILTER PRODUCT ==============================
+}
+
+void main() {
+  var shopping = ShoppingSystem();
+}
