@@ -365,6 +365,34 @@ class ShoppingCart {
       print("Product Added To Cart Successfully!");
     }
   }
+
+  // ========== SHOPPING CART ==========
+  void viewCart() {
+    if (cartItems.isEmpty) {
+      print("No Cart Items!");
+      return;
+    }
+
+    double total = 0;
+    print("========== SHOPPING CART ==========");
+    for (int i = 0; i < cartItems.length; i++) {
+      double subtotal =
+          cartItems[i].product.productPrice * cartItems[i].quantity;
+
+      total += subtotal;
+
+      print("Product ID is: ${cartItems[i].product.productId}");
+      print("Product Name is: ${cartItems[i].product.productName}");
+      print("Product Category  is: ${cartItems[i].product.productCategory}");
+      print(
+        "Product Price is: ${cartItems[i].product.productPrice.toStringAsFixed(2)}",
+      );
+      print("Product Quantity is: ${cartItems[i].quantity}");
+      print("Product Subtotal is: ${subtotal.toStringAsFixed(2)}");
+      print("-------------------------------------------------");
+    }
+    print("Cart Total Price is: ${total.toStringAsFixed(2)}");
+  }
 }
 
 void main() {
