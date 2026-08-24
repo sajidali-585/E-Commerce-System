@@ -489,6 +489,19 @@ class ShoppingCart {
         return;
       }
     }
+
+    double total = 0;
+
+    for (var item in cartItems) {
+      double subTotal = item.product.productPrice * item.quantity;
+      total += subTotal;
+
+      item.product.stockQuantity -= item.quantity;
+    }
+
+    cartItems.clear();
+    print("Checkout successful!");
+    print("Total Price is: ${total.toStringAsFixed(2)}");
   }
 }
 
