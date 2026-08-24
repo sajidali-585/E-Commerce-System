@@ -257,6 +257,14 @@ class ShoppingSystem {
       print("The Product is Not Found With This ID!");
     }
   }
+
+  int generateOrderId() {
+    if (orders.isEmpty) {
+      return 1;
+    }
+
+    return orders.length + 1;
+  }
 }
 
 // ========================= CART ITEM CLASS ====================================
@@ -506,7 +514,7 @@ class ShoppingCart {
   }
 }
 
-// ========================= SHOPPING CART CLASS ===============================
+// ========================= ORDER CLASS ===============================
 class Order {
   int orderId;
   List<CartItem> purchasedProducts;
