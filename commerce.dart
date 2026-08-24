@@ -485,32 +485,54 @@ class ShoppingCart {
     print("The Cart is Cleared Successfully!");
   }
 
-  // ========== CHECKOUT ==========
+  // ============================== CHECKOUT =================================
   void checkOut() {
     if (cartItems.isEmpty) {
       print("The Cart is Empty!");
       return;
     }
 
+    // ================= STOCK VALIDATION =================
     for (var item in cartItems) {
       if (item.product.stockQuantity < item.quantity) {
-        print("The Stock is Inufficient!");
+        print("Insufficient stock for ${item.product.productName}!");
         return;
       }
     }
 
+    // ================= CALCULATE TOTAL =================
     double total = 0;
 
     for (var item in cartItems) {
       double subTotal = item.product.productPrice * item.quantity;
-      total += subTotal;
 
+      total += subTotal;
+    }
+
+    // ================= REDUCE STOCK =================
+    for (var item in cartItems) {
       item.product.stockQuantity -= item.quantity;
     }
 
+    // ================= CREATE ORDER =================
+    int orderId = shoppingSystem.generateOrderId();
+
+    Order newOrder = Order(
+      orderId,
+      total,
+      List<CartItem>.from(cartItems),
+      DateTime.now(),
+    );
+
+    // ================= SAVE ORDER =================
+    shoppingSystem.orders.add(newOrder);
+
+    // ================= CLEAR CART =================
     cartItems.clear();
-    print("Checkout successful!");
-    print("Total Price is: ${total.toStringAsFixed(2)}");
+
+    print("Checkout Successful!");
+    print("Order ID: $orderId");
+    print("Total Price: ${total.toStringAsFixed(2)}");
   }
 }
 
