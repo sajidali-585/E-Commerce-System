@@ -437,6 +437,33 @@ class ShoppingCart {
     selectedItem.quantity = newQuantity;
     print("Cart Quantity Updated Successfully!");
   }
+
+  // ========== REMOVE PRODUCT FROM CART ==========
+  void removeProductFromCart() {
+    if (cartItems.isEmpty) {
+      print("The Cart is Empty!");
+      return;
+    }
+
+    int removeProductId = shoppingSystem.readInt(
+      "Enter the ID of Product To Remove From Cart: ",
+    );
+
+    bool found = false;
+
+    for (int i = 0; i < cartItems.length; i++) {
+      if (cartItems[i].product.productId == removeProductId) {
+        found = true;
+        cartItems.removeAt(i);
+        print("The Product With ID: $removeProductId is Removed Successfully!");
+        return;
+      }
+    }
+
+    if (!found) {
+      print("The Product is Not Found!");
+    }
+  }
 }
 
 void main() {
