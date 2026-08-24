@@ -425,7 +425,7 @@ class ShoppingCart {
       );
 
       if (newQuantity > 0 &&
-          newQuantity <= selectedItem!.product.stockQuantity) {
+          newQuantity <= selectedItem.product.stockQuantity) {
         break;
       } else {
         print(
@@ -433,6 +433,9 @@ class ShoppingCart {
         );
       }
     }
+
+    selectedItem.quantity = newQuantity;
+    print("Cart Quantity Updated Successfully!");
   }
 }
 
