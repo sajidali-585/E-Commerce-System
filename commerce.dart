@@ -19,6 +19,7 @@ class Product {
 // ========================= SHOPPING CLASS ====================================
 class ShoppingSystem {
   List<Product> products = [];
+  List<Order> orders = [];
 
   ShoppingSystem() {
     products.add(Product(1, "Laptop", "Electronics", 120000.0, 1));
@@ -503,6 +504,16 @@ class ShoppingCart {
     print("Checkout successful!");
     print("Total Price is: ${total.toStringAsFixed(2)}");
   }
+}
+
+// ========================= SHOPPING CART CLASS ===============================
+class Order {
+  int orderId;
+  List<CartItem> purchasedProducts;
+  double totalPrice;
+  DateTime orderDate;
+
+  Order(this.orderId, this.totalPrice, this.purchasedProducts, this.orderDate);
 }
 
 void main() {
