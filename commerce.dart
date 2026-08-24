@@ -464,6 +464,32 @@ class ShoppingCart {
       print("The Product is Not Found!");
     }
   }
+
+  // ========== CLEAR CART ==========
+  void clearCart() {
+    if (cartItems.isEmpty) {
+      print("The Cart is Already Empty!");
+      return;
+    }
+
+    cartItems.clear();
+    print("The Cart is Cleared Successfully!");
+  }
+
+  // ========== CHECKOUT ==========
+  void checkOut() {
+    if (cartItems.isEmpty) {
+      print("The Cart is Empty!");
+      return;
+    }
+
+    for (var item in cartItems) {
+      if (item.product.stockQuantity < item.quantity) {
+        print("The Stock is Inufficient!");
+        return;
+      }
+    }
+  }
 }
 
 void main() {
