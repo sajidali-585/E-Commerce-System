@@ -366,7 +366,7 @@ class ShoppingCart {
     }
   }
 
-  // ========== SHOPPING CART ==========
+  // ========== VIEW CART ==========
   void viewCart() {
     if (cartItems.isEmpty) {
       print("No Cart Items!");
@@ -392,6 +392,47 @@ class ShoppingCart {
       print("-------------------------------------------------");
     }
     print("Cart Total Price is: ${total.toStringAsFixed(2)}");
+  }
+
+  // ========== UPDATE CART ==========
+  void updateCartQuantity() {
+    if (cartItems.isEmpty) {
+      print("No Items in Cart!");
+      return;
+    }
+
+    CartItem? selectedItem;
+
+    int updateQuantityId = shoppingSystem.readInt(
+      "Enter The Id to Update The Quantity of The Product: ",
+    );
+
+    for (var item in cartItems) {
+      if (item.product.productId == updateQuantityId) {
+        selectedItem = item;
+        break;
+      }
+    }
+
+    if (selectedItem == null) {
+      print("Product is Not in The Cart!");
+      return;
+    }
+    int newQuantity;
+    while (true) {
+      newQuantity = shoppingSystem.readInt(
+        "Enter The New Quantity To Update: ",
+      );
+
+      if (newQuantity > 0 &&
+          newQuantity <= selectedItem!.product.stockQuantity) {
+        break;
+      } else {
+        print(
+          "Quantity must be greater than 0 and cannot exceed available stock!",
+        );
+      }
+    }
   }
 }
 
