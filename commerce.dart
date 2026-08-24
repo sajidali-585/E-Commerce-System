@@ -265,6 +265,49 @@ class ShoppingSystem {
 
     return orders.length + 1;
   }
+
+  // ================ ORDER HISTORY ==============================
+  void orderHistory() {
+    if (orders.isEmpty) {
+      print("No Order History Available!");
+      return;
+    }
+
+    print("\n========== ORDER HISTORY ==========");
+
+    for (var order in orders) {
+      print("\n-----------------------------------------");
+      print("Order ID is: ${order.orderId}");
+      print("Order Date is: ${order.orderDate}");
+      print("-----------------------------------------");
+
+      for (var item in order.purchasedProducts) {
+        print("Product ID is: ${item.product.productId}");
+        print("Product Name is: ${item.product.productName}");
+        print("Product Quantity is: ${item.quantity}");
+        print(
+          "Product Price is: "
+          "${item.product.productPrice.toStringAsFixed(2)}",
+        );
+
+        double subTotal = item.product.productPrice * item.quantity;
+
+        print(
+          "Product Subtotal is: "
+          "${subTotal.toStringAsFixed(2)}",
+        );
+
+        print("-----------------------------------------");
+      }
+
+      print(
+        "Order Total Price is: "
+        "${order.totalPrice.toStringAsFixed(2)}",
+      );
+
+      print("=========================================");
+    }
+  }
 }
 
 // ========================= CART ITEM CLASS ====================================
@@ -509,12 +552,10 @@ class ShoppingCart {
       total += subTotal;
     }
 
-    // ================= REDUCE STOCK =================
     for (var item in cartItems) {
       item.product.stockQuantity -= item.quantity;
     }
 
-    // ================= CREATE ORDER =================
     int orderId = shoppingSystem.generateOrderId();
 
     Order newOrder = Order(
