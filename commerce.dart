@@ -368,10 +368,6 @@ class ShoppingCart {
         "Enter The Purchasing Product Quantity: ",
       );
 
-      // Requested quantity must:
-      // 1. Be greater than 0
-      // 2. Not exceed available stock
-
       if (requestedQuantity > 0 &&
           requestedQuantity <= selectedProduct.stockQuantity) {
         break;
@@ -588,5 +584,87 @@ class Order {
 }
 
 void main() {
-  var shopping = ShoppingSystem();
+  ShoppingSystem shoppingSystem = ShoppingSystem();
+  ShoppingCart shoppingCart = ShoppingCart(shoppingSystem);
+
+  while (true) {
+    print("\n========== E-COMMERCE SYSTEM ==========");
+    print("1. Add Product");
+    print("2. View Products");
+    print("3. Search Product");
+    print("4. Filter Product By Category");
+    print("5. Sort Product By Price");
+    print("6. Update Product");
+    print("7. Add Product To Cart");
+    print("8. View Cart");
+    print("9. Update Cart Quantity");
+    print("10. Remove Product From Cart");
+    print("11. Clear Cart");
+    print("12. Checkout");
+    print("13. Order History");
+    print("0. Exit");
+
+    int choice = shoppingSystem.readInt("Enter Your Choice: ");
+
+    switch (choice) {
+      case 1:
+        shoppingSystem.addProduct();
+        break;
+
+      case 2:
+        shoppingSystem.viewProducts();
+        break;
+
+      case 3:
+        shoppingSystem.searchProduct();
+        break;
+
+      case 4:
+        shoppingSystem.filterProductByCategory();
+        break;
+
+      case 5:
+        shoppingSystem.sortProductByPrice();
+        break;
+
+      case 6:
+        shoppingSystem.updateProduct();
+        break;
+
+      case 7:
+        shoppingCart.addToCart();
+        break;
+
+      case 8:
+        shoppingCart.viewCart();
+        break;
+
+      case 9:
+        shoppingCart.updateCartQuantity();
+        break;
+
+      case 10:
+        shoppingCart.removeProductFromCart();
+        break;
+
+      case 11:
+        shoppingCart.clearCart();
+        break;
+
+      case 12:
+        shoppingCart.checkOut();
+        break;
+
+      case 13:
+        shoppingSystem.orderHistory();
+        break;
+
+      case 0:
+        print("Thank You For Using The E-Commerce System!");
+        return;
+
+      default:
+        print("Invalid Choice! Please Try Again.");
+    }
+  }
 }
